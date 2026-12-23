@@ -193,12 +193,13 @@ const tr=(s,...a)=>(ur()&&T[s]!==undefined?T[s]:s).replace(/\{(\d)\}/g,(m,i)=>a[
 const nm=n=>(ur()&&UR[n])||n,tg=x=>(ur()&&TG[x])||x;
 
 const save=()=>{try{localStorage.setItem("cooked",JSON.stringify(hist))}catch(e){}};
+const SHUFFLE=Math.random()+":"; // new order on every launch, steady while the app is open so "next" does not repeat
 function seed(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function pool(){
   const now=Date.now(),today=day(now);
   const recent=new Set(hist.filter(h=>now-h.t<7*864e5&&day(h.t)!==today).map(h=>h.n));
   return dishes.filter(d=>(type==="All"||d.tags.includes(type))&&!recent.has(d.n))
-    .map(d=>[d,seed(today+d.n)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+    .map(d=>[d,seed(SHUFFLE+d.n)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
 }
 function chips(el,list,cur,set){el.replaceChildren(...list.map(([label,val])=>{const b=document.createElement("button");b.textContent=label;b.setAttribute("aria-pressed",val===cur);b.onclick=()=>{set(val);skip=0;draw();reveal()};return b}))}
 
