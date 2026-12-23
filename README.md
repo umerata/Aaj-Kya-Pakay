@@ -1,6 +1,6 @@
 # Aaj Kya Pakay
 
-A daily "what should I cook today?" app for Pakistani home cooks. One dish a day, no login, nothing to install.
+A daily "what should I cook today?" app for Pakistani home cooks. One dish a day, no login, and it installs on your phone like an app.
 
 Open the app and a covered silver platter slides in. Lift the lid and today's dish appears.
 
@@ -11,15 +11,30 @@ Open the app and a covered silver platter slides in. Lift the lid and today's di
 - **Your own dishes.** Add, edit, delete and tag them.
 - **Private.** Everything is stored on your device. There is no account and no server.
 - **Backup.** Export your dishes to a file, or copy them as text, and import them on another phone. The app reminds you to back up only when you have changed your list.
-- **Single HTML file.** No build step and no dependencies.
+- **Installable and offline.** Add it to your home screen and it opens like an app, even without internet. Your dishes are kept on the device, and the app asks the browser not to clear them.
+- **No build step and no dependencies.** Plain HTML, CSS and JavaScript.
 
-## Run it
+## Install on your phone
 
-Open `index.html` in a browser, or serve the folder with any static host (for example GitHub Pages).
+Open the app's web address on your phone.
+
+- **Android (Chrome):** open Settings in the app and tap **Install app**, or use the browser menu and choose *Install app*.
+- **iPhone (Safari):** tap the Share button, then **Add to Home Screen**.
+
+## Run it yourself
+
+The app is static, so any static host works. It uses only relative paths, so it also works from a repo subfolder, as on GitHub Pages. Service workers need `https` or `localhost`, so serve it (for example `python3 -m http.server`) rather than opening the file directly.
+
+## Files
+
+- `index.html`: the whole app
+- `manifest.webmanifest`, `icons/`: install details and icons
+- `sw.js`: offline support. Change the `V` version name in it when you want phones to drop their old cached copy.
+- `pakistani-dishes.json`: the starter list
 
 ## Starter list
 
-`pakistani-dishes.json` is the starting list of dishes. To use it on a device, open Settings, then Backup, then Import, and choose **Replace my list**.
+To use `pakistani-dishes.json` on a device, open Settings, then Backup, then Import, and choose **Replace my list**.
 
 The same list is built into `index.html`, so a first-time visitor gets it automatically.
 
