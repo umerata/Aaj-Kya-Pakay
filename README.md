@@ -1,13 +1,13 @@
 # Aaj Kya Pakay
 
-A daily "what should I cook today?" app for Pakistani home cooks. One dish a day, no login, and it installs on your phone like an app.
+A daily "what should I cook today?" app for Pakistani home cooks. No login, and it installs on your phone like an app.
 
-Open the app and a covered silver platter slides in. Lift the lid and today's dish appears.
+Open the app and a covered silver platter slides in. Lift the lid and a dish suggestion appears.
 
 ## Features
 
-- **One dish a day.** Picked from 80 Pakistani dishes. The pick stays the same through the day, and dishes you cooked in the last 7 days are skipped.
-- **Categories** such as Chicken, Beef, Mutton, Fish, Egg, Daal, Vegetables, Rice, BBQ, Breakfast and Sides narrow the pick.
+- **A random suggestion each time.** Picked from 80 Pakistani dishes. Choose one or several for today; they stay listed at the top while you keep getting suggestions. Dishes you cooked in the last 7 days are skipped.
+- **Categories** such as Chicken, Beef, Mutton, Fish, Egg, Daal, Vegetables, Rice, BBQ, Breakfast and Sides narrow the pick. Turn on "Only" to hide dishes with another main ingredient, such as chicken without rice.
 - **Your own dishes.** Add, edit, delete and tag them.
 - **Private.** Everything is stored on your device. There is no account and no server.
 - **Backup.** Export your dishes to a file, or copy them as text, and import them on another phone. The app reminds you to back up only when you have changed your list.
