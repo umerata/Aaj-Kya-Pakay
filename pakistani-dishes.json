@@ -1,0 +1,536 @@
+{
+ "app": "aaj-kya-pakayein",
+ "version": 1,
+ "exported": "2026-12-23T19:43:37.195Z",
+ "dishes": [
+  {
+   "n": "Daal Chawal",
+   "tags": [
+    "Daal",
+    "Rice"
+   ]
+  },
+  {
+   "n": "Daal Chana",
+   "tags": [
+    "Daal"
+   ]
+  },
+  {
+   "n": "Karhi Pakora",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Lobia Masala",
+   "tags": [
+    "Daal"
+   ]
+  },
+  {
+   "n": "Chana Masala",
+   "tags": [
+    "Daal"
+   ]
+  },
+  {
+   "n": "Aloo Gobi",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Aloo Matar",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Bhindi (Crispy)",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Baingan Bharta",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Sarson ka Saag",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Aloo Palak",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Gajar Matar",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Mix Sabzi",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Kaddu ki Sabzi",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Chicken Karahi",
+   "tags": [
+    "Chicken"
+   ]
+  },
+  {
+   "n": "Chicken Pulao",
+   "tags": [
+    "Chicken",
+    "Rice"
+   ]
+  },
+  {
+   "n": "Chicken Jalfrezi",
+   "tags": [
+    "Chicken"
+   ]
+  },
+  {
+   "n": "Palak Chicken",
+   "tags": [
+    "Chicken"
+   ]
+  },
+  {
+   "n": "Aloo Gosht",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Aloo Keema",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Keema Matar",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Beef Pulao",
+   "tags": [
+    "Beef",
+    "Rice"
+   ]
+  },
+  {
+   "n": "Nihari",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Paya",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Shami Kabab",
+   "tags": [
+    "Beef"
+   ]
+  },
+  {
+   "n": "Anda Ghotala",
+   "tags": [
+    "Egg"
+   ]
+  },
+  {
+   "n": "Anday Aloo ka Salan",
+   "tags": [
+    "Egg"
+   ]
+  },
+  {
+   "n": "Fried Fish",
+   "tags": [
+    "Fish"
+   ]
+  },
+  {
+   "n": "Achar Gosht",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Aloo ka Paratha",
+   "tags": [
+    "Vegetables",
+    "Breakfast"
+   ]
+  },
+  {
+   "n": "Aloo ka Raita",
+   "tags": [
+    "Sides"
+   ]
+  },
+  {
+   "n": "Anday ka Salan",
+   "tags": [
+    "Egg"
+   ]
+  },
+  {
+   "n": "Arvi Gosht",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Bagharay Baingan",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Baingan ka Salan",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Bandhay Huay Kabab",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Beef Karahi",
+   "tags": [
+    "Beef"
+   ]
+  },
+  {
+   "n": "Bhindi",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Bihari Boti",
+   "tags": [
+    "BBQ",
+    "Beef"
+   ]
+  },
+  {
+   "n": "Biryani",
+   "tags": [
+    "Chicken",
+    "Beef",
+    "Rice"
+   ]
+  },
+  {
+   "n": "Chana Pulao",
+   "tags": [
+    "Rice",
+    "Daal"
+   ]
+  },
+  {
+   "n": "Chapli Kabab",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Chicken Tikka",
+   "tags": [
+    "Chicken",
+    "BBQ"
+   ]
+  },
+  {
+   "n": "Chinese Rice",
+   "tags": [
+    "Rice"
+   ]
+  },
+  {
+   "n": "Cutlets",
+   "tags": [
+    "Beef",
+    "Chicken"
+   ]
+  },
+  {
+   "n": "Daal",
+   "tags": [
+    "Daal"
+   ]
+  },
+  {
+   "n": "Daal Gosht",
+   "tags": [
+    "Daal",
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Daal Mash",
+   "tags": [
+    "Daal"
+   ]
+  },
+  {
+   "n": "Dum ka Keema",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Fish ka Salan",
+   "tags": [
+    "Fish"
+   ]
+  },
+  {
+   "n": "Haddi Guddi",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Haleem",
+   "tags": [
+    "Beef",
+    "Mutton",
+    "Chicken"
+   ]
+  },
+  {
+   "n": "Halwa Puri",
+   "tags": [
+    "Breakfast"
+   ]
+  },
+  {
+   "n": "Handi",
+   "tags": [
+    "Chicken",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Hunter Beef",
+   "tags": [
+    "Beef"
+   ]
+  },
+  {
+   "n": "Kabab",
+   "tags": [
+    "Beef",
+    "Chicken"
+   ]
+  },
+  {
+   "n": "Kaleji",
+   "tags": [
+    "Mutton",
+    "Beef"
+   ]
+  },
+  {
+   "n": "Keema Karela",
+   "tags": [
+    "Beef",
+    "Mutton",
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Khagina",
+   "tags": [
+    "Egg",
+    "Breakfast"
+   ]
+  },
+  {
+   "n": "Khatay Aloo",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Khatti Daal",
+   "tags": [
+    "Daal"
+   ]
+  },
+  {
+   "n": "Khausa",
+   "tags": [
+    "Chicken"
+   ]
+  },
+  {
+   "n": "Khichdi",
+   "tags": [
+    "Rice",
+    "Daal"
+   ]
+  },
+  {
+   "n": "Kofta",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Korma",
+   "tags": [
+    "Chicken",
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Loki Gosht",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Loki ka Raita",
+   "tags": [
+    "Sides"
+   ]
+  },
+  {
+   "n": "Malai Boti",
+   "tags": [
+    "BBQ",
+    "Chicken"
+   ]
+  },
+  {
+   "n": "Matar Pulao",
+   "tags": [
+    "Vegetables",
+    "Rice"
+   ]
+  },
+  {
+   "n": "Palak",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Palak Gosht",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Prawn Biryani",
+   "tags": [
+    "Fish",
+    "Rice"
+   ]
+  },
+  {
+   "n": "Stew",
+   "tags": [
+    "Chicken",
+    "Beef"
+   ]
+  },
+  {
+   "n": "Tahiri",
+   "tags": [
+    "Rice",
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Tandoori Chicken",
+   "tags": [
+    "Chicken",
+    "BBQ"
+   ]
+  },
+  {
+   "n": "Tinday Gosht",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Aloo Methi",
+   "tags": [
+    "Vegetables"
+   ]
+  },
+  {
+   "n": "Bhindi Gosht",
+   "tags": [
+    "Beef",
+    "Mutton"
+   ]
+  },
+  {
+   "n": "Keema Paratha",
+   "tags": [
+    "Beef",
+    "Breakfast",
+    "Chicken"
+   ]
+  },
+  {
+   "n": "Seekh Kabab",
+   "tags": [
+    "Chicken",
+    "Beef",
+    "BBQ"
+   ]
+  }
+ ]
+}

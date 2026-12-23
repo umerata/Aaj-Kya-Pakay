@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aaj Kya Pakay</title>
+<meta name="claude:search" content="Aaj Kya Pakay: a daily what-to-cook app for Pakistani home cooking. It suggests one dish a day, lets you pick a category, add and tag your own dishes, remembers what you cooked so dishes do not repeat, and works in English and Urdu.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff3dd;--mute:#d9bfa3;--gold:#ffc766;--line:#ffffff24}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;background:radial-gradient(120% 70% at 50% 45%,#6b2412 0,#2a0f0c 50%,#0e0706 100%) #0e0706;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{max-width:440px;margin:auto;min-height:100vh;min-height:100dvh;padding:18px 18px 28px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.hb{display:flex;gap:8px;align-items:center}#lang{padding:11px 14px}
+h1,h2,.dish{font-family:Fraunces,Georgia,serif}h1{font-size:19px;margin:0}h2{font-size:17px;margin:18px 0 8px}p{margin:4px 0}.mute{color:var(--mute);font-size:13px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;border:1px solid var(--line);background:#ffffff12;color:var(--ink);border-radius:999px;padding:11px 18px;transition:transform .12s,box-shadow .12s}
+button:active{transform:translateY(3px) scale(.97)}
+button.main,button[aria-pressed=true]{color:#3a1405;border-color:transparent;background:linear-gradient(180deg,#ffe3a3,#ffab3d);box-shadow:0 5px 0 #a8531a,0 12px 24px #ff8a2a55}
+button.main:active{box-shadow:0 2px 0 #a8531a}
+#stage{margin:auto 0;perspective:900px;padding:20px 0}
+#float{animation:float 5s ease-in-out infinite;transform-style:preserve-3d}
+#tilt{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+#card{position:relative;text-align:center;padding:18px 18px 26px;border-radius:30px;transform-style:preserve-3d;background:linear-gradient(160deg,#8a3318,#4a160f 55%,#2c0d0b);box-shadow:inset 0 1px 0 #ffd9a066,inset 0 0 0 1px #ffc76640,0 34px 50px -18px #000,0 0 70px -10px #ff6a2a66}
+.flip{animation:flip .9s cubic-bezier(.3,.7,.2,1)}
+.pot{width:190px;display:block;margin:0 auto;overflow:visible;transform:translateZ(60px)}
+.lid{transform-origin:100px 62px;transform-box:view-box}.go .lid{animation:lid .9s cubic-bezier(.3,1.6,.4,1)}
+.steam path{fill:none;stroke:#fff3dd;stroke-width:5;stroke-linecap:round;opacity:0;animation:steam 3s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+.dish{font-size:clamp(34px,11vw,46px);font-weight:900;line-height:1.05;margin:8px 0;color:var(--gold);text-shadow:0 1px 0 #d98a2b,0 2px 0 #b96c1f,0 3px 0 #934f16,0 4px 0 #6e380f,0 12px 18px #0009}
+.pop{transform:translateZ(45px)}.go .dish{animation:pop .9s both}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+details{margin-top:20px}summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px}
+#need{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0}#need li{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px}
+dialog{width:min(92vw,420px);max-height:85vh;border:1px solid #ffc76640;border-radius:24px;background:#2a100d;color:var(--ink);padding:20px}
+dialog[open]{animation:rise .35s ease-out}dialog::backdrop{background:#000a}
+#note{position:fixed;left:50%;bottom:28px;z-index:10;margin:0;max-width:86vw;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#1b0b08;border:1px solid #ffc76666;box-shadow:0 12px 30px #000c;font-size:14px;opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:opacity .25s,transform .25s}
+#note.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}#note b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#3a1405;font:italic 700 13px Georgia,serif;display:grid;place-items:center}#note button{padding:4px 12px;font-size:13px}
+.find input,.find button{height:46px;margin:0;padding-top:0;padding-bottom:0}.find button{padding-left:18px;padding-right:18px}
+.split{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}.split button{width:100%}
+#nudge{border:1px solid #ffc76666;background:#ffffff0d;border-radius:14px;padding:12px 14px;margin:0 0 16px}#nudge p{margin:0 0 4px}#nudge .row{margin-top:10px}
+.dot{position:relative}.dot::after{content:"";position:absolute;top:-3px;inset-inline-end:-3px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #1b0b08}
+button:disabled{opacity:.5;cursor:default}input[type=file]{font-size:14px}#bmsg{color:var(--gold);min-height:1.4em}
+#acts button{flex:1 1 140px}
+@media (prefers-reduced-motion:reduce){.open .lid{display:none}}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:1.2em;height:1.2em;line-height:1;font-size:1.05em}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.head h2{margin:0}.x{width:38px;height:38px;padding:0;flex:none;font-size:16px}.find{margin:0 0 6px}.find input{flex:1}
+dialog .row{justify-content:flex-start;gap:10px}#hist{list-style:none;padding:0}#hist li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+input:not([type=checkbox]),textarea{display:block;width:100%;margin:6px 0 12px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:#0004;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+label{display:block;font-size:14px;margin-top:10px}.check{display:flex;gap:8px;align-items:center}
+.inline{display:flex;gap:8px;align-items:center;margin-top:10px}.inline input{margin:0!important}.inline button{white-space:nowrap}
+#list{list-style:none;padding:0}#list li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:9px 0}#list li div{flex:1;min-width:0;overflow-wrap:anywhere}#list button{padding:6px 12px;font-size:13px}
+#err{color:var(--gold)}
+#card{margin:auto 0;text-align:center;overflow:hidden;isolation:isolate}
+#serving{position:relative;margin:0 -12px}#serving svg{display:block;width:100%;overflow:visible}
+.lid{position:absolute;left:0;top:0;width:100%;pointer-events:none;transform-origin:84% 74%}
+.open .lid{animation:liftoff 1.3s cubic-bezier(.45,0,.25,1) both,vanish .6s .5s linear forwards}
+.closed .lid{animation:wobble 2.6s 1.4s ease-in-out infinite}
+@keyframes liftoff{to{transform:translate(80px,-72px) rotate(30deg)}}
+@keyframes vanish{to{opacity:0}}
+.glow{opacity:0;transition:opacity .8s .3s}.open .glow{opacity:.8}.closed .steam{display:none}
+#words{position:absolute;left:0;right:0;top:0;height:68%;display:flex;flex-direction:column;justify-content:center;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(42%) scale(.2)}
+.open #words{visibility:visible;opacity:1;transform:none;transition:transform .9s .85s cubic-bezier(.2,1.5,.4,1),opacity .3s .85s,visibility 0s .85s}
+#words .dish{font-size:clamp(36px,12vw,52px);padding:0 8px;overflow-wrap:anywhere}
+#lift{position:absolute;inset:20% 12% 12%;background:none;border:0;border-radius:40%}#lift:active{transform:none}.open #lift{display:none}
+#hint{display:none;position:absolute;left:0;right:0;color:var(--gold);font-weight:600;margin-top:14px}.closed #hint{display:block;animation:rise .6s .9s both}
+#after{visibility:hidden;opacity:0}.open #after{visibility:visible;opacity:1;transition:opacity .5s 1.4s,visibility 0s 1.4s}
+.arrive #serving{animation:serve 1.1s cubic-bezier(.2,.8,.2,1) both}
+.leave #serving,.leave #after{animation:away .6s ease-in both}
+@keyframes serve{from{opacity:0;transform:translateX(100%)}}
+@keyframes away{to{opacity:0;transform:translateX(-35%)}}
+@keyframes wobble{0%,70%,100%{transform:none}76%{transform:translateY(-9px) rotate(-2deg)}83%{transform:translateY(0) rotate(1.5deg)}90%{transform:translateY(-3px)}}
+@keyframes float{50%{transform:translateY(-10px) rotateX(2deg) rotateY(-3deg)}}
+@keyframes flip{0%{transform:none}45%{transform:rotateY(90deg) scale(.85)}46%{transform:rotateY(-90deg) scale(.85)}100%{transform:none}}
+@keyframes lid{30%{transform:translateY(-38px) rotate(-18deg)}65%{transform:translateY(-22px) rotate(10deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(12px)}45%{opacity:.6}100%{opacity:0;transform:translateY(-22px)}}
+@keyframes pop{0%,40%{opacity:0;transform:translateZ(-120px) scale(.5)}75%{opacity:1;transform:translateZ(90px) scale(1.08)}100%{transform:translateZ(45px)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.94)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html[lang=ur] body{line-height:1.8}
+html[lang=ur] body,html[lang=ur] button,html[lang=ur] input,html[lang=ur] textarea,html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] .dish,html[lang=ur] summary{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif}
+html[lang=ur] button{line-height:1.7}
+html[lang=ur] h1{font-size:22px;line-height:1.7}html[lang=ur] h2{line-height:1.8}
+html[lang=ur] .dish{line-height:1.8}html[lang=ur] #words .dish{font-size:clamp(28px,9.5vw,42px)}
+html[lang=ur] .mute{font-size:14px}
+html[lang=ur] [lang=en]{font-family:Inter,system-ui,sans-serif;line-height:1.3}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+<header><div><h1>Aaj Kya Pakay</h1></div><div class="hb"><button id="lang" type="button" lang="ur" hidden>اردو</button><button id="open"><span class="ic">⚙</span><span>Settings</span></button></div></header>
+<div id="card" class="closed">
+<div id="serving">
+<svg viewBox="0 0 360 300" aria-hidden="true">
+<defs>
+<linearGradient id="silver" x1="0" x2="1"><stop stop-color="#5b6068"/><stop offset=".22" stop-color="#fdfdff"/><stop offset=".45" stop-color="#aab0ba"/><stop offset=".72" stop-color="#e7eaf0"/><stop offset="1" stop-color="#4a4f57"/></linearGradient>
+<linearGradient id="gold" x1="0" x2="1"><stop stop-color="#8a5a17"/><stop offset=".35" stop-color="#ffe7a6"/><stop offset="1" stop-color="#a86d1e"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse class="glow" cx="180" cy="212" rx="150" ry="70" fill="url(#glow)"/>
+<ellipse cx="180" cy="232" rx="160" ry="30" fill="url(#silver)"/>
+<ellipse cx="180" cy="226" rx="150" ry="25" fill="#cfd4dc"/><ellipse cx="180" cy="226" rx="122" ry="18" fill="#f7f8fa"/>
+<ellipse cx="180" cy="226" rx="122" ry="18" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<g class="steam"><path d="M140 210q-16-20 0-40t0-38"/><path d="M180 206q16-20 0-40t0-38"/><path d="M220 210q-16-20 0-40t0-38"/></g>
+</svg>
+<div class="lid" aria-hidden="true"><svg viewBox="0 0 360 300"><path d="M58 222C58 138 112 100 180 100S302 138 302 222Q180 250 58 222Z" fill="url(#silver)"/>
+<path d="M58 222Q180 250 302 222" fill="none" stroke="url(#gold)" stroke-width="7"/>
+<path d="M92 196q6-58 62-78" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+<rect x="170" y="86" width="20" height="18" fill="url(#gold)"/><circle cx="180" cy="78" r="17" fill="url(#gold)"/></svg></div>
+<div id="words" aria-live="polite"><p class="mute" id="label"></p><p class="dish" id="name"></p></div>
+<button id="lift" aria-label="Lift the lid"></button>
+</div>
+<p id="hint">Your dish is served. Tap the lid.</p>
+<div id="after">
+<div class="row" id="acts"><button class="main" id="cook">I'll cook this</button><button id="next">Show another</button><button id="undo">Undo</button></div>
+
+</div>
+</div>
+<dialog id="set" aria-label="Settings">
+<div class="head"><h2>Settings</h2><button type="button" class="x" id="xset" aria-label="Close settings">✕</button></div>
+<div id="nudge" hidden><p><b>Time to back up your dishes</b></p><p class="mute" id="nudgetxt"></p><div class="row split"><button class="main" id="nudgego">Back up now</button><button id="nudgelater">Remind me later</button></div></div>
+<div class="row" style="margin:0 0 16px"><button id="manage"><span class="ic">🍲</span><span>Manage dishes</span></button><button id="bakopen"><span class="ic">💾</span><span>Backup</span></button></div>
+<h2 id="langh" hidden>Language</h2><div class="row" id="langs" hidden><button type="button" lang="en" data-l="en">English</button><button type="button" lang="ur" data-l="ur">اردو</button></div>
+<h2>Category</h2><p class="mute" style="margin:0 0 10px">Pick a category and today's dish will come only from it. Choose All to include every dish.</p><div class="row" id="types"></div>
+<h2>Recently cooked</h2><ul id="hist"></ul>
+<p class="mute">Dishes cooked in the last 7 days are not suggested again.</p>
+</dialog>
+<dialog id="mgr" aria-label="Manage dishes">
+<div id="listview">
+<div class="head"><h2><span>My dishes</span> <span class="mute" id="count"></span></h2><button type="button" class="x" id="xmgr" aria-label="Close">✕</button></div>
+<div class="inline find"><input id="q" dir="auto" type="search" placeholder="Search name or tag" aria-label="Search dishes"><button class="main" id="add"><span class="ic">+</span><span>Add</span></button></div>
+<p id="note" role="status"><b aria-hidden="true">i</b><span></span><button id="back">Undo</button></p>
+<ul id="list"></ul>
+<div class="row"><button id="restore">Restore starter dishes</button></div>
+</div>
+<form id="form" hidden novalidate>
+<div class="head"><h2 id="ftitle"></h2><button type="button" class="x" id="xform" aria-label="Back to list">✕</button></div>
+<label><span>Dish name</span><input id="fn" maxlength="60" autocomplete="off" dir="auto"></label>
+<p>Tags (pick one or more)</p><div class="row" id="ftags"></div>
+<div class="inline"><input id="ftag" dir="auto" maxlength="20" placeholder="New tag, e.g. Breakfast" aria-label="New tag"><button type="button" id="ftagadd">Add tag</button></div>
+<p id="err" role="alert"></p>
+<div class="row split"><button class="main">Save dish</button><button type="button" id="cancel">Cancel</button></div>
+</form>
+</dialog>
+<dialog id="bak" aria-label="Backup and restore">
+<div class="head"><h2>Backup</h2><button type="button" class="x" id="xbak" aria-label="Close">✕</button></div>
+<p id="bstat" class="mute"></p>
+<h2>Export</h2>
+<p class="mute">Save your dishes to a file, or send the list to someone.</p>
+<p class="mute" id="framednote" hidden>Saving a file isn't available in this preview, so use Copy text and keep it somewhere safe.</p>
+<div class="row split"><button class="main" id="efile">Save file</button><button id="ecopy">Copy text</button></div>
+<details><summary>Show backup text</summary><textarea id="etext" dir="ltr" rows="5" readonly aria-label="Backup text"></textarea></details>
+<h2>Import</h2>
+<p class="mute">Choose a backup file, or paste the copied text.</p>
+<input id="ifile" type="file" accept=".json,application/json,text/plain" aria-label="Backup file">
+<textarea id="itext" dir="ltr" rows="4" placeholder="Or paste backup text here" aria-label="Pasted backup text"></textarea>
+<div class="row"><button id="iread">Read backup</button></div>
+<div id="isum" hidden><p id="isumtxt"></p><div class="row split"><button class="main" id="imerge">Add new</button><button id="ireplace">Replace my list</button></div></div>
+<p id="bmsg" role="status"></p>
+</dialog>
+</main>
+<script>
+const D=[["Daal Chawal",["Daal","Rice"]],["Daal Chana",["Daal"]],["Karhi Pakora",["Vegetables"]],["Lobia Masala",["Daal"]],["Chana Masala",["Daal"]],["Aloo Gobi",["Vegetables"]],["Aloo Matar",["Vegetables"]],["Bhindi (Crispy)",["Vegetables"]],["Baingan Bharta",["Vegetables"]],["Sarson ka Saag",["Vegetables"]],["Aloo Palak",["Vegetables"]],["Gajar Matar",["Vegetables"]],["Mix Sabzi",["Vegetables"]],["Kaddu ki Sabzi",["Vegetables"]],["Chicken Karahi",["Chicken"]],["Chicken Pulao",["Chicken","Rice"]],["Chicken Jalfrezi",["Chicken"]],["Palak Chicken",["Chicken"]],["Aloo Gosht",["Beef","Mutton"]],["Aloo Keema",["Beef","Mutton"]],["Keema Matar",["Beef","Mutton"]],["Beef Pulao",["Beef","Rice"]],["Nihari",["Beef","Mutton"]],["Paya",["Beef","Mutton"]],["Shami Kabab",["Beef"]],["Anda Ghotala",["Egg"]],["Anday Aloo ka Salan",["Egg"]],["Fried Fish",["Fish"]],["Achar Gosht",["Beef","Mutton"]],["Aloo ka Paratha",["Vegetables","Breakfast"]],["Aloo ka Raita",["Sides"]],["Anday ka Salan",["Egg"]],["Arvi Gosht",["Beef","Mutton"]],["Bagharay Baingan",["Vegetables"]],["Baingan ka Salan",["Vegetables"]],["Bandhay Huay Kabab",["Beef","Mutton"]],["Beef Karahi",["Beef"]],["Bhindi",["Vegetables"]],["Bihari Boti",["BBQ","Beef"]],["Biryani",["Chicken","Beef","Rice"]],["Chana Pulao",["Rice","Daal"]],["Chapli Kabab",["Beef","Mutton"]],["Chicken Tikka",["Chicken","BBQ"]],["Chinese Rice",["Rice"]],["Cutlets",["Beef","Chicken"]],["Daal",["Daal"]],["Daal Gosht",["Daal","Beef","Mutton"]],["Daal Mash",["Daal"]],["Dum ka Keema",["Beef","Mutton"]],["Fish ka Salan",["Fish"]],["Haddi Guddi",["Beef","Mutton"]],["Haleem",["Beef","Mutton","Chicken"]],["Halwa Puri",["Breakfast"]],["Handi",["Chicken","Mutton"]],["Hunter Beef",["Beef"]],["Kabab",["Beef","Chicken"]],["Kaleji",["Mutton","Beef"]],["Keema Karela",["Beef","Mutton","Vegetables"]],["Khagina",["Egg","Breakfast"]],["Khatay Aloo",["Vegetables"]],["Khatti Daal",["Daal"]],["Khausa",["Chicken"]],["Khichdi",["Rice","Daal"]],["Kofta",["Beef","Mutton"]],["Korma",["Chicken","Beef","Mutton"]],["Loki Gosht",["Beef","Mutton"]],["Loki ka Raita",["Sides"]],["Malai Boti",["BBQ","Chicken"]],["Matar Pulao",["Vegetables","Rice"]],["Palak",["Vegetables"]],["Palak Gosht",["Beef","Mutton"]],["Prawn Biryani",["Fish","Rice"]],["Stew",["Chicken","Beef"]],["Tahiri",["Rice","Vegetables"]],["Tandoori Chicken",["Chicken","BBQ"]],["Tinday Gosht",["Beef","Mutton"]],["Aloo Methi",["Vegetables"]],["Bhindi Gosht",["Beef","Mutton"]],["Keema Paratha",["Beef","Breakfast","Chicken"]],["Seekh Kabab",["Chicken","Beef","BBQ"]]];
+const BASE=["Chicken","Beef","Mutton","Fish","Egg","Daal","Vegetables","Rice","BBQ","Breakfast","Sides"];
+const starters=()=>D.map(([n,t])=>({n,tags:[...t]}));
+function load(){try{const x=JSON.parse(localStorage.getItem("dishes"));if(Array.isArray(x))return x.filter(d=>d&&d.n&&Array.isArray(d.tags)).map(d=>{if(!d.tags.includes("Meat"))return d;const s=starters().find(y=>y.n===d.n);return s?{...d,tags:[...new Set([...d.tags.filter(t=>t!=="Meat"),...s.tags])]}:d})}catch(e){}return starters()}
+let dishes=load();
+const keep=()=>{try{localStorage.setItem("dishes",JSON.stringify(dishes));return true}catch(e){return false}};
+keep();
+const allTags=()=>[...new Set([...BASE,...dishes.flatMap(d=>d.tags)])];
+const get=()=>{try{return JSON.parse(localStorage.getItem("cooked"))||[]}catch(e){return[]}};
+let hist=get(),type="All",skip=0;
+const $=id=>document.getElementById(id),day=t=>new Date(t).toDateString();
+/* ---------- language ---------- */
+const mk=o=>Object.assign(Object.create(null),o);
+const UR=mk({"Daal Chawal": "دال چاول", "Daal Chana": "دال چنا", "Karhi Pakora": "کڑھی پکوڑا", "Lobia Masala": "لوبیا مسالہ", "Chana Masala": "چنا مسالہ", "Aloo Gobi": "آلو گوبھی", "Aloo Matar": "آلو مٹر", "Bhindi (Crispy)": "بھنڈی (کرسپی)", "Baingan Bharta": "بینگن کا بھرتہ", "Sarson ka Saag": "سرسوں کا ساگ", "Aloo Palak": "آلو پالک", "Gajar Matar": "گاجر مٹر", "Mix Sabzi": "مکس سبزی", "Kaddu ki Sabzi": "کدو کی سبزی", "Chicken Karahi": "چکن کڑاہی", "Chicken Pulao": "چکن پلاؤ", "Chicken Jalfrezi": "چکن جلفریزی", "Palak Chicken": "پالک چکن", "Aloo Gosht": "آلو گوشت", "Aloo Keema": "آلو قیمہ", "Keema Matar": "قیمہ مٹر", "Beef Pulao": "بیف پلاؤ", "Nihari": "نہاری", "Paya": "پائے", "Shami Kabab": "شامی کباب", "Anda Ghotala": "انڈا گھوٹالا", "Anday Aloo ka Salan": "انڈے آلو کا سالن", "Fried Fish": "فرائیڈ فش", "Achar Gosht": "اچار گوشت", "Aloo ka Paratha": "آلو کا پراٹھا", "Aloo ka Raita": "آلو کا رائتہ", "Anday ka Salan": "انڈوں کا سالن", "Arvi Gosht": "اروی گوشت", "Bagharay Baingan": "بگھارے بینگن", "Baingan ka Salan": "بینگن کا سالن", "Bandhay Huay Kabab": "بندھے ہوئے کباب", "Beef Karahi": "بیف کڑاہی", "Bhindi": "بھنڈی", "Bihari Boti": "بہاری بوٹی", "Biryani": "بریانی", "Chana Pulao": "چنا پلاؤ", "Chapli Kabab": "چپلی کباب", "Chicken Tikka": "چکن تکہ", "Chinese Rice": "چائنیز رائس", "Cutlets": "کٹلس", "Daal": "دال", "Daal Gosht": "دال گوشت", "Daal Mash": "دال ماش", "Dum ka Keema": "دم کا قیمہ", "Fish ka Salan": "مچھلی کا سالن", "Haddi Guddi": "ہڈی گڈی", "Haleem": "حلیم", "Halwa Puri": "حلوہ پوری", "Handi": "ہانڈی", "Hunter Beef": "ہنٹر بیف", "Kabab": "کباب", "Kaleji": "کلیجی", "Keema Karela": "قیمہ کریلا", "Khagina": "خاگینہ", "Khatay Aloo": "کھٹے آلو", "Khatti Daal": "کھٹی دال", "Khausa": "کھاؤسہ", "Khichdi": "کھچڑی", "Kofta": "کوفتہ", "Korma": "قورمہ", "Loki Gosht": "لوکی گوشت", "Loki ka Raita": "لوکی کا رائتہ", "Malai Boti": "ملائی بوٹی", "Matar Pulao": "مٹر پلاؤ", "Palak": "پالک", "Palak Gosht": "پالک گوشت", "Prawn Biryani": "جھینگا بریانی", "Stew": "سٹو", "Tahiri": "تہری", "Tandoori Chicken": "تندوری چکن", "Tinday Gosht": "ٹنڈے گوشت", "Aloo Methi": "آلو میتھی", "Bhindi Gosht": "بھنڈی گوشت", "Keema Paratha": "قیمہ پراٹھا", "Seekh Kabab": "سیخ کباب"}),TG=mk({"Chicken": "چکن", "Beef": "بیف", "Mutton": "مٹن", "Fish": "مچھلی", "Egg": "انڈا", "Daal": "دال", "Vegetables": "سبزیاں", "Rice": "چاول", "BBQ": "بی بی کیو", "Breakfast": "ناشتہ", "Sides": "سائیڈز", "Other": "دیگر"}),T=mk({"Aaj Kya Pakay": "آج کیا پکے", "Settings": "سیٹنگز", "Language": "زبان", "Close settings": "سیٹنگز بند کریں", "Close": "بند کریں", "Back to list": "فہرست پر واپس", "Time to back up your dishes": "اپنی ڈشز کا بیک اپ لینے کا وقت", "Back up now": "ابھی بیک اپ لیں", "Remind me later": "بعد میں یاد دلائیں", "Manage dishes": "ڈشز کا انتظام", "Backup": "بیک اپ", "Category": "کیٹیگری", "Pick a category and today's dish will come only from it. Choose All to include every dish.": "کوئی کیٹیگری چنیں تو آج کی ڈش صرف اسی میں سے آئے گی۔ ہر ڈش شامل کرنے کے لیے 'سب' چنیں۔", "All": "سب", "Recently cooked": "حال ہی میں پکایا", "Dishes cooked in the last 7 days are not suggested again.": "پچھلے 7 دنوں میں پکائی گئی ڈشز دوبارہ تجویز نہیں کی جاتیں۔", "My dishes": "میری ڈشز", "Search name or tag": "نام یا ٹیگ تلاش کریں", "Search dishes": "ڈشز تلاش کریں", "Add": "شامل کریں", "Undo": "واپس کریں", "Restore starter dishes": "ابتدائی ڈشز بحال کریں", "Dish name": "ڈش کا نام", "Tags (pick one or more)": "ٹیگ (ایک یا زیادہ چنیں)", "New tag, e.g. Breakfast": "نیا ٹیگ، مثلاً ناشتہ", "New tag": "نیا ٹیگ", "Add tag": "ٹیگ شامل کریں", "Save dish": "ڈش محفوظ کریں", "Cancel": "منسوخ کریں", "Edit dish": "ڈش میں ترمیم", "New dish": "نئی ڈش", "Edit": "ترمیم", "Delete": "حذف کریں", "Edit {0}": "ترمیم: {0}", "Delete {0}": "حذف کریں: {0}", "No dishes found": "کوئی ڈش نہیں ملی", "{0} deleted.": "{0} حذف ہو گئی۔", "{0} saved.": "{0} محفوظ ہو گئی۔", "This browser is not letting the app save.": "یہ براؤزر ایپ کو محفوظ کرنے نہیں دے رہا۔", "{0} dishes restored.": "{0} ڈشز بحال ہو گئیں۔", "All starter dishes are already here.": "تمام ابتدائی ڈشز پہلے سے موجود ہیں۔", "Please enter a dish name.": "براہ کرم ڈش کا نام لکھیں۔", "You already have a dish with this name.": "اس نام کی ڈش پہلے سے موجود ہے۔", "Pick at least one tag.": "کم از کم ایک ٹیگ چنیں۔", "Your dish is served. Tap the lid.": "آپ کی ڈش حاضر ہے۔ ڈھکن پر ٹیپ کریں۔", "Lift the lid": "ڈھکن اٹھائیں", "I'll cook this": "یہی پکاتے ہیں", "Show another": "کوئی اور دکھائیں", "Cooking today": "آج پک رہا ہے", "Today, cook": "آج پکائیں", "No match": "کوئی ڈش نہیں ملی", "Nothing yet": "ابھی کچھ نہیں", "Backup and restore": "بیک اپ اور بحالی", "Export": "ایکسپورٹ", "Save your dishes to a file, or send the list to someone.": "اپنی ڈشز کو فائل میں محفوظ کریں، یا فہرست کسی کو بھیجیں۔", "Saving a file isn't available in this preview, so use Copy text and keep it somewhere safe.": "اس پیش نظارے میں فائل محفوظ کرنا دستیاب نہیں، اس لیے متن کاپی کریں اور کسی محفوظ جگہ رکھیں۔", "Save file": "فائل محفوظ کریں", "Copy text": "متن کاپی کریں", "Show backup text": "بیک اپ کا متن دکھائیں", "Backup text": "بیک اپ کا متن", "Import": "امپورٹ", "Choose a backup file, or paste the copied text.": "بیک اپ فائل چنیں، یا کاپی کیا ہوا متن پیسٹ کریں۔", "Backup file": "بیک اپ فائل", "Or paste backup text here": "یا بیک اپ کا متن یہاں پیسٹ کریں", "Pasted backup text": "پیسٹ کیا ہوا بیک اپ متن", "Read backup": "بیک اپ پڑھیں", "Add new": "نئی ڈشز شامل کریں", "Add {0} new": "{0} نئی شامل کریں", "Nothing new": "کچھ نیا نہیں", "Replace my list": "میری فہرست بدل دیں", "Tap again: replace {0} with {1}": "دوبارہ ٹیپ کریں: {0} کی جگہ {1}", "Found {0} dishes: {1} new, {2} already in your list{3}.": "{0} ڈشز ملیں: {1} نئی، {2} پہلے سے آپ کی فہرست میں{3}۔", ", {0} skipped": "، {0} چھوڑی گئیں", "Added {0} dishes.": "{0} ڈشز شامل ہو گئیں۔", "Your list now has {0} dishes.": "اب آپ کی فہرست میں {0} ڈشز ہیں۔", "Choose a file or paste the backup text first.": "پہلے فائل چنیں یا بیک اپ کا متن پیسٹ کریں۔", "That is too big to be a dishes backup.": "یہ ڈشز کے بیک اپ کے لیے بہت بڑا ہے۔", "That doesn't look like a dishes backup. Is all of the text there?": "یہ ڈشز کا بیک اپ نہیں لگتا۔ کیا پورا متن موجود ہے؟", "No dishes found in this backup.": "اس بیک اپ میں کوئی ڈش نہیں ملی۔", "No usable dishes found in this backup.": "اس بیک اپ میں کوئی قابل استعمال ڈش نہیں ملی۔", "Couldn't read that file.": "وہ فائل پڑھی نہیں جا سکی۔", "Copied. Paste it somewhere safe, like a note or a message to yourself.": "کاپی ہو گیا۔ اسے کسی محفوظ جگہ، جیسے نوٹ یا اپنے آپ کو میسج میں پیسٹ کر لیں۔", "Couldn't copy automatically. The text is selected, so copy it by hand.": "خود بخود کاپی نہیں ہو سکا۔ متن منتخب ہے، اسے خود کاپی کر لیں۔", "Shared. Keep the file somewhere safe.": "شیئر ہو گیا۔ فائل کسی محفوظ جگہ رکھیں۔", "Saved to your downloads as {0}.": "ڈاؤن لوڈز میں {0} کے نام سے محفوظ ہو گئی۔", "Couldn't save a file here. Use Copy text instead.": "یہاں فائل محفوظ نہیں ہو سکی۔ اس کی جگہ متن کاپی کریں۔", "Last change: {0} · Last backup: {1}. ": "آخری تبدیلی: {0} · آخری بیک اپ: {1}۔ ", "none yet": "ابھی تک نہیں", "never": "کبھی نہیں", "You have changes that aren't backed up yet.": "کچھ تبدیلیوں کا بیک اپ ابھی نہیں لیا گیا۔", "Everything is backed up.": "سب کچھ بیک اپ ہو چکا ہے۔", "Nothing to back up yet.": "ابھی بیک اپ کے لیے کچھ نہیں۔", "You changed your dishes {0} and haven't backed them up since.": "آپ نے اپنی ڈشز {0} تبدیل کی تھیں اور اس کے بعد بیک اپ نہیں لیا۔", "just now": "ابھی ابھی", "{0} min ago": "{0} منٹ پہلے", "1 hour ago": "1 گھنٹہ پہلے", "{0} hours ago": "{0} گھنٹے پہلے", "1 day ago": "1 دن پہلے", "{0} days ago": "{0} دن پہلے", "{0} weeks ago": "{0} ہفتے پہلے", "{0} months ago": "{0} مہینے پہلے"});
+const LANG_ON=false; // set to true to show the English/Urdu switch again
+let lang="en";
+try{const v=localStorage.getItem("lang");lang=v==="ur"||v==="en"?v:/^ur\b/i.test(navigator.language||"")?"ur":"en"}catch(e){}
+if(!LANG_ON)lang="en";
+const ur=()=>lang==="ur";
+const tr=(s,...a)=>(ur()&&T[s]!==undefined?T[s]:s).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const nm=n=>(ur()&&UR[n])||n,tg=x=>(ur()&&TG[x])||x;
+
+const save=()=>{try{localStorage.setItem("cooked",JSON.stringify(hist))}catch(e){}};
+function seed(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function pool(){
+  const now=Date.now(),today=day(now);
+  const recent=new Set(hist.filter(h=>now-h.t<7*864e5&&day(h.t)!==today).map(h=>h.n));
+  return dishes.filter(d=>(type==="All"||d.tags.includes(type))&&!recent.has(d.n))
+    .map(d=>[d,seed(today+d.n)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+}
+function chips(el,list,cur,set){el.replaceChildren(...list.map(([label,val])=>{const b=document.createElement("button");b.textContent=label;b.setAttribute("aria-pressed",val===cur);b.onclick=()=>{set(val);skip=0;draw();reveal()};return b}))}
+
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let shown,timer;
+function paint(){
+  const done=hist.find(h=>day(h.t)===day(Date.now())),p=pool();
+  const d=done?dishes.find(x=>x.n===done.n):p[skip%p.length];shown=d;
+  $("label").textContent=done?tr("Cooking today"):d?tr("Today, cook"):"";
+  $("name").textContent=done?nm(done.n):d?nm(d.n):tr("No match");
+  
+  $("cook").hidden=$("next").hidden=!!done||!d;$("undo").hidden=!done; 
+  if(done||!d){clearTimeout(timer);$("card").className="open"}
+}
+function draw(){
+  if(type!=="All"&&!dishes.some(d=>d.tags.includes(type)))type="All";
+  chips($("types"),["All",...allTags().filter(t=>dishes.some(d=>d.tags.includes(t)))].map(x=>[x==="All"?tr("All"):tg(x),x]),type,v=>type=v);
+  $("hist").replaceChildren(...(hist.length?hist.slice(0,7).map(h=>{const li=el("li");li.append(el("span",nm(h.n)),el("span",new Date(h.t).toLocaleDateString(ur()?"ur-PK":"en-GB",{weekday:"short",day:"numeric",month:"short"}),"mute"));return li}):[el("li",tr("Nothing yet"),"mute")]));
+}
+function reveal(){
+  const c=$("card");clearTimeout(timer);
+  const serve=()=>{c.className="closed arrive";paint()};
+  if(calm||!c.dataset.served){c.dataset.served=1;return serve()}
+  c.classList.remove("arrive");c.classList.add("leave");timer=setTimeout(serve,600);
+}
+function open(){
+  const c=$("card");if(!c.classList.contains("closed"))return;
+  c.className="open";timer=setTimeout(()=>burst(70),900);
+}
+const cv=$("fx"),g=cv.getContext("2d");let W,H,bits=[];
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener("resize",size);
+const R=Math.random;
+const ember=()=>({x:R()*W,y:H+R()*H,vx:(R()-.5)*.3,vy:-.3-R()*.8,r:1+R()*2,c:"#ffab4d",l:1e9,f:0});
+function burst(n){if(calm)return;const b=$("card").getBoundingClientRect();for(let i=0;i<n;i++){const a=R()*6.283,v=2+R()*6;bits.push({x:b.left+b.width/2,y:b.top+110,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:2+R()*3,c:["#ffc766","#ff7a3d","#fff3dd","#7ccf6b"][i%4],l:70,f:.14})}}
+if(!calm){for(let i=0;i<35;i++){const e=ember();e.y=R()*H;bits.push(e)}
+(function tick(){g.clearRect(0,0,W,H);bits=bits.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.f;p.l--;if(!p.f&&p.y<-5)Object.assign(p,ember(),{y:H+5});g.globalAlpha=p.f?Math.max(0,p.l/70):.45;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill();return p.l>0});requestAnimationFrame(tick)})()}
+$("lift").onclick=open;
+$("next").onclick=()=>{skip++;reveal()};
+$("cook").onclick=()=>{if(!shown)return;hist.unshift({n:shown.n,t:Date.now()});hist=hist.slice(0,30);save();paint();draw();burst(140)};
+$("undo").onclick=()=>{hist=hist.filter(h=>day(h.t)!==day(Date.now()));save();draw();reveal()};
+$("open").onclick=()=>{nudge();$("set").showModal()};$("xset").onclick=()=>$("set").close();
+let editing=null,picked=new Set(),extra=[],removed=null;
+const refresh=()=>{skip=0;list();draw();paint()};
+function list(){
+  const q=$("q").value.trim().toLowerCase();
+  const rows=dishes.filter(d=>(d.n+" "+(UR[d.n]||"")+" "+d.tags.join(" ")+" "+d.tags.map(x=>TG[x]||"").join(" ")).toLowerCase().includes(q)).sort((a,b)=>nm(a.n).localeCompare(nm(b.n),ur()?"ur":"en"));
+  $("count").textContent=`(${dishes.length})`;
+  $("list").replaceChildren(...rows.map(d=>{
+    const li=el("li"),t=el("div"),e=el("button",tr("Edit")),x=el("button",tr("Delete"));
+    t.append(el("b",nm(d.n)),el("p",d.tags.map(tg).join(ur()?"، ":", "),"mute"));
+    e.setAttribute("aria-label",tr("Edit {0}",nm(d.n)));x.setAttribute("aria-label",tr("Delete {0}",nm(d.n)));
+    e.onclick=()=>edit(d);
+    x.onclick=()=>{removed=d;dishes=dishes.filter(y=>y!==d);keep();touch();say(tr("{0} deleted.",nm(d.n)),true);refresh()};
+    li.append(t,e,x);return li}));
+  if(!rows.length)$("list").append(el("li",tr("No dishes found")));
+}
+let noteTimer;
+function say(text,undo){
+  clearTimeout(noteTimer);const n=$("note");
+  n.classList.toggle("on",!!text);if(!text)return;
+  n.querySelector("span").textContent=text;$("back").hidden=!undo;
+  noteTimer=setTimeout(()=>n.classList.remove("on"),undo?6000:2500);
+}
+function tagChips(){
+  $("ftags").replaceChildren(...[...new Set([...allTags(),...extra])].map(t=>{const b=el("button",tg(t));b.type="button";b.setAttribute("aria-pressed",picked.has(t));b.onclick=()=>{picked.has(t)?picked.delete(t):picked.add(t);tagChips()};return b}));
+}
+function view(form){$("form").hidden=!form;$("listview").hidden=form;$("mgr").scrollTop=0}
+function edit(d){
+  editing=d;picked=new Set(d?d.tags:[]);extra=[];say("");
+  $("ftitle").textContent=d?tr("Edit dish"):tr("New dish");$("err").textContent="";$("ftag").value="";
+  $("fn").value=d?d.n:"";
+  tagChips();view(true);
+}
+function addTag(){
+  const v=$("ftag").value.trim();if(!v||v.toLowerCase()==="all"||v===tr("All"))return;
+  const t=[...allTags(),...extra].find(x=>x.toLowerCase()===v.toLowerCase()||TG[x]===v)||v;
+  if(!allTags().includes(t)&&!extra.includes(t))extra.push(t);
+  picked.add(t);$("ftag").value="";tagChips();
+}
+$("ftagadd").onclick=addTag;
+$("ftag").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addTag()}};
+$("form").onsubmit=e=>{
+  e.preventDefault();addTag();
+  const n=$("fn").value.trim();
+  const bad=!n?tr("Please enter a dish name."):dishes.some(d=>d!==editing&&d.n.toLowerCase()===n.toLowerCase())?tr("You already have a dish with this name."):!picked.size?tr("Pick at least one tag."):"";
+  $("err").textContent=bad;if(bad)return;
+  const d={n,tags:[...picked]};
+  if(editing){hist.forEach(x=>{if(x.n===editing.n)x.n=n});save();dishes[dishes.indexOf(editing)]=d}else dishes.push(d);
+  const ok=keep();touch();view(false);$("q").value="";say(ok?tr("{0} saved.",nm(n)):tr("This browser is not letting the app save."));refresh();
+};
+$("cancel").onclick=()=>view(false);
+$("add").onclick=()=>{const q=$("q").value.trim();edit(null);if(q&&!$("list").querySelector("button"))$("fn").value=q.slice(0,60);$("fn").focus()};
+$("q").oninput=list;
+$("back").onclick=()=>{if(removed&&!dishes.some(d=>d.n===removed.n))dishes.push(removed);removed=null;keep();touch();say("");refresh()};
+$("restore").onclick=()=>{const have=new Set(dishes.map(d=>d.n.toLowerCase())),add=starters().filter(d=>!have.has(d.n.toLowerCase()));dishes.push(...add);keep();if(add.length)touch();say(add.length?tr("{0} dishes restored.",add.length):tr("All starter dishes are already here."));refresh()};
+$("manage").onclick=()=>{$("set").close();say("");view(false);list();$("mgr").showModal()};
+$("xmgr").onclick=()=>$("mgr").close();$("xform").onclick=()=>view(false);
+
+/* ---------- backup: change tracking and reminder ---------- */
+const framed=(()=>{try{return self!==top}catch(e){return true}})();
+const DAY=864e5,REMIND_AFTER=14*DAY,SNOOZE=7*DAY;
+let meta={};try{meta=JSON.parse(localStorage.getItem("meta"))||{}}catch(e){}
+const metaSave=()=>{try{localStorage.setItem("meta",JSON.stringify(meta))}catch(e){}};
+// changed = last edit to the dish list; dirty = first edit since the last backup (0 = nothing waiting); backedUp = last backup
+function touch(){const n=Date.now();meta.changed=n;if(!meta.dirty)meta.dirty=n;metaSave();nudge()}
+function markBackedUp(){meta.backedUp=Date.now();meta.dirty=0;meta.snooze=0;metaSave();nudge()}
+const due=()=>!!meta.dirty&&Date.now()-meta.dirty>=REMIND_AFTER&&Date.now()>=(meta.snooze||0);
+function ago(t){const m=Math.floor((Date.now()-t)/6e4);if(m<1)return tr("just now");if(m<60)return tr("{0} min ago",m);const hr=Math.floor(m/60);if(hr<24)return hr===1?tr("1 hour ago"):tr("{0} hours ago",hr);const d=Math.floor(hr/24);if(d<14)return d===1?tr("1 day ago"):tr("{0} days ago",d);if(d<60)return tr("{0} weeks ago",Math.floor(d/7));return tr("{0} months ago",Math.floor(d/30))}
+function bstat(){
+  $("bstat").textContent=tr("Last change: {0} · Last backup: {1}. ",meta.changed?ago(meta.changed):tr("none yet"),meta.backedUp?ago(meta.backedUp):tr("never"))+
+    (meta.dirty?tr("You have changes that aren't backed up yet."):meta.changed||meta.backedUp?tr("Everything is backed up."):tr("Nothing to back up yet."));
+}
+function nudge(){
+  const d=due();$("open").classList.toggle("dot",d);$("bakopen").classList.toggle("dot",d);$("nudge").hidden=!d;
+  if(d)$("nudgetxt").textContent=tr("You changed your dishes {0} and haven't backed them up since.",ago(meta.dirty));
+  bstat();
+}
+$("nudgego").onclick=()=>$("bakopen").click();
+$("nudgelater").onclick=()=>{meta.snooze=Date.now()+SNOOZE;metaSave();nudge()};
+
+/* ---------- backup: export ---------- */
+const bmsg=t=>{$("bmsg").textContent=t};
+function payload(){const o={app:"aaj-kya-pakayein",version:1,exported:new Date().toISOString(),dishes:dishes.map(d=>({n:d.n,tags:d.tags}))};return JSON.stringify(o,null,1)}
+const COPIED="Copied. Paste it somewhere safe, like a note or a message to yourself.";
+async function copyText(){
+  const t=payload(),a=$("etext");a.value=t;
+  try{await navigator.clipboard.writeText(t);markBackedUp();return bmsg(tr(COPIED))}catch(e){}
+  try{a.closest("details").open=true;a.focus();a.select();if(document.execCommand("copy")){markBackedUp();return bmsg(tr(COPIED))}}catch(e){}
+  bmsg(tr("Couldn't copy automatically. The text is selected, so copy it by hand."));
+}
+async function saveFile(){
+  const name="dishes-"+new Date().toISOString().slice(0,10)+".json",f=new File([payload()],name,{type:"application/json"});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"My dishes"});markBackedUp();return bmsg(tr("Shared. Keep the file somewhere safe."))}}catch(e){if(e&&e.name==="AbortError")return}
+  try{const u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1e4);markBackedUp();bmsg(tr("Saved to your downloads as {0}.",name))}
+  catch(e){bmsg(tr("Couldn't save a file here. Use Copy text instead."))}
+}
+$("ecopy").onclick=copyText;$("efile").onclick=saveFile;
+if(framed){$("efile").hidden=true;$("framednote").hidden=false;$("ecopy").classList.add("main");$("ecopy").parentElement.style.gridTemplateColumns="1fr"}
+
+/* ---------- backup: import ---------- */
+let incoming=null,sureTimer;
+function parseBackup(text){
+  if(text.length>2e6)return{err:tr("That is too big to be a dishes backup.")};
+  let x;try{x=JSON.parse(text)}catch(e){return{err:tr("That doesn't look like a dishes backup. Is all of the text there?")}}
+  const raw=Array.isArray(x)?x:x&&Array.isArray(x.dishes)?x.dishes:null;
+  if(!raw)return{err:tr("No dishes found in this backup.")};
+  const known=allTags(),seen=new Set(),out=[];let skipped=0;
+  for(const r of raw.slice(0,2000)){
+    const n=r&&typeof r.n==="string"?r.n.trim().slice(0,60):"";
+    if(!n||seen.has(n.toLowerCase())){skipped++;continue}
+    seen.add(n.toLowerCase());
+    const tags=[...new Set((Array.isArray(r.tags)?r.tags:[]).filter(t=>typeof t==="string").map(t=>t.trim().slice(0,20)).filter(Boolean).map(t=>known.find(k=>k.toLowerCase()===t.toLowerCase())||t))].slice(0,8);
+    out.push({n,tags:tags.length?tags:["Other"]});
+  }
+  if(!out.length)return{err:tr("No usable dishes found in this backup.")};
+  return{dishes:out,skipped};
+}
+function readBackup(text){
+  const r=parseBackup(text);incoming=null;$("isum").hidden=true;
+  if(r.err)return bmsg(r.err);
+  const have=new Set(dishes.map(d=>d.n.toLowerCase())),fresh=r.dishes.filter(d=>!have.has(d.n.toLowerCase()));
+  incoming={...r,fresh};
+  $("isumtxt").textContent=tr("Found {0} dishes: {1} new, {2} already in your list{3}.",r.dishes.length,fresh.length,r.dishes.length-fresh.length,r.skipped?tr(", {0} skipped",r.skipped):"");
+  $("imerge").textContent=fresh.length?tr("Add {0} new",fresh.length):tr("Nothing new");$("imerge").disabled=!fresh.length;
+  clearTimeout(sureTimer);delete $("ireplace").dataset.sure;$("ireplace").textContent=tr("Replace my list");
+  $("isum").hidden=false;bmsg("");
+}
+$("iread").onclick=()=>{const t=$("itext").value.trim();t?readBackup(t):bmsg(tr("Choose a file or paste the backup text first."))};
+$("ifile").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(f.size>2e6)return bmsg(tr("That is too big to be a dishes backup."));
+  try{const t=(await f.text()).trim();$("itext").value=t;readBackup(t)}catch(err){bmsg(tr("Couldn't read that file."))}
+};
+function finished(ok,msg){incoming=null;$("isum").hidden=true;$("itext").value="";$("ifile").value="";refresh();$("etext").value=payload();bmsg(ok?msg:tr("This browser is not letting the app save."))}
+$("imerge").onclick=()=>{if(!incoming||!incoming.fresh.length)return;const n=incoming.fresh.length;dishes.push(...incoming.fresh);const ok=keep();touch();finished(ok,tr("Added {0} dishes.",n))};
+$("ireplace").onclick=()=>{
+  if(!incoming)return;const b=$("ireplace");
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent=tr("Tap again: replace {0} with {1}",dishes.length,incoming.dishes.length);sureTimer=setTimeout(()=>{delete b.dataset.sure;b.textContent=tr("Replace my list")},5000);return}
+  clearTimeout(sureTimer);delete b.dataset.sure;b.textContent=tr("Replace my list");
+  dishes=incoming.dishes;
+  const ok=keep();markBackedUp();finished(ok,tr("Your list now has {0} dishes.",dishes.length));
+};
+
+/* ---------- backup dialog open/close ---------- */
+$("bakopen").onclick=()=>{$("set").close();bmsg("");$("isum").hidden=true;$("etext").value=payload();bstat();$("bak").showModal()};
+$("xbak").onclick=()=>$("bak").close();
+
+/* ---------- language: apply and switch ---------- */
+function tagStatic(){
+  document.querySelectorAll("main *").forEach(e=>{
+    const x=e.textContent.trim();
+    if(!e.children.length&&x&&T[x]!==undefined)e.dataset.t=x;
+    const l=e.getAttribute("aria-label"),p=e.getAttribute("placeholder");
+    if(l&&T[l]!==undefined)e.dataset.tl=l;if(p&&T[p]!==undefined)e.dataset.tp=p;
+  });
+}
+function applyLang(){
+  const h=document.documentElement;h.lang=lang;h.dir=ur()?"rtl":"ltr";document.title=tr("Aaj Kya Pakay");
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));
+  document.querySelectorAll("[data-tl]").forEach(e=>e.setAttribute("aria-label",tr(e.dataset.tl)));
+  document.querySelectorAll("[data-tp]").forEach(e=>e.setAttribute("placeholder",tr(e.dataset.tp)));
+  const b=$("lang");b.textContent=ur()?"English":"اردو";b.lang=ur()?"en":"ur";
+  document.querySelectorAll("#langs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.l===lang));
+}
+function setLang(l){
+  lang=l;try{localStorage.setItem("lang",l)}catch(e){}
+  incoming=null;$("isum").hidden=true;clearTimeout(sureTimer);delete $("ireplace").dataset.sure;
+  applyLang();draw();paint();list();nudge();bmsg("");
+}
+$("lang").onclick=()=>setLang(ur()?"en":"ur");
+document.querySelectorAll("#langs button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+if(LANG_ON)["lang","langh","langs"].forEach(i=>$(i).hidden=false);
+tagStatic();applyLang();
+nudge();
+draw();paint();reveal();
+</script>
+</body>
+</html>
